@@ -1,6 +1,6 @@
 # bugsink-lite-client
 
-Public repo (github.com/audinue/bugsink-lite-client). Minimal Sentry envelope reporters for Bugsink Lite, one per language (JS, Go, PHP, Python). Replaces `@sentry/bun`, `@sentry/node`, `sentry-go` and `sentry/sentry` in the personal apps.
+Public repo (github.com/audinue/bugsink-lite-client). Minimal Sentry envelope reporters for Bugsink Lite, one per language (JS, Go, PHP, Python). Replaces `@sentry/bun`, `@sentry/node`, `sentry-go`, `sentry/sentry` and `sentry-sdk` in the personal apps.
 
 ## Layout
 
@@ -12,7 +12,7 @@ Public repo (github.com/audinue/bugsink-lite-client). Minimal Sentry envelope re
 ## Rules
 
 - No dependencies, standard library only.
-- Keep the APIs and limits of the three clients aligned; bump the version constant in every client together.
+- Keep the APIs and limits of all clients aligned; bump the version constant in every client together.
 - Envelope goes to `<scheme>://<host>/api/<project>/envelope/` with `X-Sentry-Auth` `sentry_key`. Bugsink Lite reads `event`/`error` items only.
 - Every buffer is capped (in-flight events, frames, causes, string length, source cache) so error floods cannot exhaust memory.
 - Users of this client: browse, inkboard, journal, mac-mcp, mgeko-bookmark-notifier, notify, probe, ytm, top-sites, mdbooks (Node), stats (Go), stories (PHP), top-sites-thumbnailer (Python). Apps pin a commit: Bun `github:` dep, npm/pip codeload tarball URL, Go pseudo-version, Composer `dev-main` with the lock.
