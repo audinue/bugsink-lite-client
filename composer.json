@@ -1,0 +1,12 @@
+{
+    "name": "audinue/bugsink-lite-client",
+    "description": "Tiny Sentry-protocol error reporter for Bugsink Lite",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "files": ["php/bugsink.php"]
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "bugsink-lite-client",
+  "version": "0.1.0",
+  "description": "Tiny Sentry-protocol error reporter for Bugsink Lite (Bun and Node)",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
