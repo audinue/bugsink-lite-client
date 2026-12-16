@@ -56,6 +56,23 @@ Bugsink\captureMessage('Disk almost full', 'warning');
 
 `init` installs exception, error and shutdown handlers. Warnings and notices are reported; deprecations are not (`error_types` option). Sending is synchronous with a 3 s timeout, at most 30 events a minute per process. The Cloudflare Access email header fills `user.email` when present.
 
+## Python 3.8+
+
+```sh
+pip install https://codeload.github.com/audinue/bugsink-lite-client/tar.gz/main
+```
+
+```python
+import bugsink_lite_client as sentry_sdk
+
+sentry_sdk.init(dsn=os.environ.get("SENTRY_DSN"))
+sentry_sdk.capture_exception(error, tags={"context": "sync"}, user={"email": email})
+sentry_sdk.capture_message("Disk almost full", level="warning")
+sentry_sdk.flush(5)
+```
+
+Sending runs on daemon threads. `init` hooks `sys.excepthook` and `threading.excepthook`; `capture_exception()` with no argument reports the exception being handled.
+
 ## Limits
 
 Every client caps in-flight or per-minute events, frame counts, cause depth, string length and cached source files, so a flood of errors cannot exhaust memory.
